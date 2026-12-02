@@ -1,0 +1,16 @@
+# binários
+/servidor
+*.exe
+/bin/
+
+# dados locais (banco e arquivos enviados)
+/dados/
+*.db
+*.db-shm
+*.db-wal
+
+# editor/SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
