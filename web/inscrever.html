@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14110f">
+  <title>Inscrever-se · Meus Arquivos</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth">
+    <aside class="auth-art">
+      <div class="deco">☁</div>
+      <div class="marca"><span class="logo">☁</span> Meus Arquivos</div>
+      <div>
+        <h2>Seus arquivos, no seu servidor.</h2>
+        <p class="lead">Guarde e acesse tudo em um só lugar, sem depender de nuvem de terceiros.</p>
+        <ul>
+          <li><span class="logo">🔒</span> Arquivos só seus, separados por usuário</li>
+          <li><span class="logo">📁</span> Qualquer tipo de arquivo, em pastas</li>
+          <li><span class="logo">📱</span> Acesse do PC ou do celular, de qualquer lugar</li>
+        </ul>
+      </div>
+      <span class="rodape">Servidor caseiro · seus dados ficam com você</span>
+    </aside>
+
+    <main class="auth-form">
+      <div class="auth-card">
+        <nav class="seg">
+          <a href="login.html">Entrar</a>
+          <a href="inscrever.html" class="ativo">Inscrever-se</a>
+        </nav>
+        <h1>Crie sua conta</h1>
+        <p class="sub">Leva menos de um minuto.</p>
+
+        <form id="form-inscrever">
+          <label class="field" for="novo-usuario">Usuário
+            <span class="campo"><span class="icone">👤</span><input id="novo-usuario" autocomplete="username" required></span>
+          </label>
+          <label class="field" for="nova-senha">Senha
+            <span class="campo"><span class="icone">🔑</span><input id="nova-senha" type="password" autocomplete="new-password" required minlength="6"><button class="ver" type="button" id="btn-ver-senha">Mostrar</button></span>
+          </label>
+      <div class="forca" id="forca-senha"><i></i><i></i><i></i><i></i></div>
+      <span class="dica" id="dica-senha">Use pelo menos 6 caracteres</span>
+      <label class="field" for="confirma-senha">Repita a senha
+        <span class="campo"><span class="icone">🔑</span><input id="confirma-senha" type="password" autocomplete="new-password" required></span>
+      </label>
+          <p class="msg-erro" id="erro" role="alert"></p>
+          <button class="btn" id="btn-inscrever" type="submit">Criar conta</button>
+        </form>
+        <p class="troca">Já tem uma conta? <a href="login.html">Entrar</a></p>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
