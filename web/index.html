@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101318">
+  <meta name="theme-color" content="#14110f">
   <title>Meus Arquivos</title>
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
@@ -12,24 +12,24 @@
   <div class="app">
 
     <!-- Menu lateral (PC) -->
-    <aside class="sidebar">
+    <header class="sidebar">
       <div class="brand"><span class="logo">☁</span> Meus Arquivos</div>
       <button class="nav-item ativo" data-nav="arquivos">📁 Arquivos</button>
       <div class="cota">
+        <span id="nome-usuario"></span>
         <div class="cota-barra"><span class="cota-barra-preenchida" id="cota-barra"></span></div>
         <span id="cota-texto">0 usados</span>
-        <div id="nome-usuario"></div>
         <button class="btn btn-ghost btn-sair" id="btn-sair">Sair</button>
       </div>
-    </aside>
+    </header>
 
     <main class="principal">
-      <header class="topo">
+      <div class="topo">
         <input class="input busca" id="busca" type="search" placeholder="Pesquisar arquivos">
         <button class="btn btn-ghost" id="btn-nova-pasta">+ Nova pasta</button>
         <button class="btn" id="btn-enviar">⬆ Enviar</button>
         <input id="input-arquivos" type="file" multiple hidden>
-      </header>
+      </div>
 
       <nav class="caminho" id="caminho" aria-label="Caminho">
         <!-- o JS preenche: Início › Pasta › Subpasta (o último recebe a classe "atual") -->

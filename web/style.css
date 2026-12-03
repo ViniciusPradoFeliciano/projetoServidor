@@ -1,7 +1,7 @@
-/* Tema escuro com grade. Cores e medidas ficam nas variáveis. */
+/* Tema escuro, barra no topo e cartões, laranja. Cores e medidas ficam nas variáveis. */
 :root{
-  --bg:#101318; --side:#171b22; --fg:#e8ebf0; --mut:#8b95a5; --line:#262c36;
-  --acc:#35c2a1; --acc-bg:#16352f; --danger:#ef6b6b; --radius:12px;
+  --bg:#14110f; --side:#1d1916; --fg:#efe9e2; --mut:#9a8f84; --line:#2e2823;
+  --acc:#f0813f; --acc-bg:#3a2517; --danger:#ef6b6b; --radius:12px;
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
@@ -13,7 +13,7 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 /* ---------- botões e campos ---------- */
-.btn{background:var(--acc);color:#06201a;border:0;border-radius:8px;padding:9px 14px;font-weight:600}
+.btn{background:var(--acc);color:#2a1305;border:0;border-radius:8px;padding:9px 14px;font-weight:600}
 .btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
 .btn-danger{background:transparent;color:var(--danger);border:1px solid var(--line)}
 .field{display:block;margin-top:14px;font-size:13px;color:var(--mut)}
@@ -30,18 +30,18 @@ button{cursor:pointer}
 .login-box .btn{width:100%;margin-top:12px;padding:11px}
 
 /* ---------- app (arquivos) ---------- */
-.app{display:flex;height:100%}
-.sidebar{width:210px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:4px}
-.brand{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:12px}
-.nav-item{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;color:var(--mut);background:none;border:0;text-align:left;width:100%}
+.app{display:flex;flex-direction:column;height:100%}
+.sidebar{flex:none;background:var(--side);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:8px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;margin-right:12px}
+.nav-item{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:8px;color:var(--mut);background:none;border:0;width:auto}
 .nav-item.ativo{background:var(--acc-bg);color:var(--acc);font-weight:600}
-.cota{margin-top:auto;font-size:12px;color:var(--mut)}
-.cota-barra{height:6px;background:var(--line);border-radius:4px;margin:6px 0;overflow:hidden}
+.cota{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:12px;color:var(--mut)}
+.cota-barra{width:120px;height:6px;background:var(--line);border-radius:4px;overflow:hidden}
 .cota-barra-preenchida{display:block;height:100%;width:0;background:var(--acc)} /* o JS muda a largura */
-.btn-sair{margin-top:10px;width:100%}
+.btn-sair{width:auto;padding:6px 12px}
 
 .principal{flex:1;display:flex;flex-direction:column}
-.topo{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.topo{display:flex;gap:10px;align-items:center;padding:16px 16px 0}
 .topo .busca{flex:1}
 .caminho{padding:12px 16px 4px;color:var(--mut);display:flex;gap:6px;flex-wrap:wrap}
 .caminho .atual{color:var(--fg);font-weight:600}
@@ -51,10 +51,10 @@ button{cursor:pointer}
 .vazio{color:var(--mut);text-align:center;padding:40px 0}
 
 /* grade de arquivos */
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.item{position:relative;background:var(--side);border:1px solid var(--line);border-radius:var(--radius);padding:12px;cursor:pointer}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.item{position:relative;background:var(--side);border:1px solid var(--line);border-radius:var(--radius);padding:14px;cursor:pointer}
 .item:hover{border-color:var(--acc)}
-.item-icone{height:84px;border-radius:8px;background:var(--acc-bg);color:var(--acc);display:grid;place-items:center;font-size:32px;margin-bottom:8px}
+.item-icone{height:100px;border-radius:8px;background:var(--acc-bg);color:var(--acc);display:grid;place-items:center;font-size:32px;margin-bottom:8px}
 .item-nome{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item-info{color:var(--mut);font-size:12px}
 .item-menu{position:absolute;top:8px;right:8px;background:var(--bg);border:1px solid var(--line);border-radius:6px;width:28px;height:28px;line-height:1}
@@ -76,11 +76,13 @@ button{cursor:pointer}
 
 /* ---------- celular ---------- */
 @media (max-width:720px){
-  .sidebar{display:none}
+  .sidebar{padding:10px 12px}
+  .nav-item,.cota-barra,#cota-texto,#nome-usuario{display:none}
+  .topo{padding:12px 12px 0}
   .topo .btn,.topo .btn-ghost{display:none}
   .area-envio{display:none}
   .grade{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
-  .fab{display:block;position:fixed;right:16px;bottom:72px;width:54px;height:54px;border-radius:50%;border:0;background:var(--acc);color:#06201a;font-size:28px;box-shadow:0 6px 18px #0008}
+  .fab{display:block;position:fixed;right:16px;bottom:72px;width:54px;height:54px;border-radius:50%;border:0;background:var(--acc);color:#2a1305;font-size:28px;box-shadow:0 6px 18px #0008}
   .barra-inferior{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--side);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
   .barra-inferior button{flex:1;background:none;border:0;padding:10px 0;color:var(--mut);font-size:12px}
   .barra-inferior .ativo{color:var(--acc);font-weight:600}
