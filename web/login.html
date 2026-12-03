@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101318">
+  <title>Entrar · Meus Arquivos</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+  <main class="login-box">
+    <div class="logo">☁</div>
+    <h1>Meus Arquivos</h1>
+    <p class="sub" id="login-subtitulo">Entre para acessar seus arquivos</p>
+
+    <form id="form-login" autocomplete="on">
+      <label class="field" for="usuario">Usuário
+        <input id="usuario" name="usuario" autocomplete="username" required>
+      </label>
+      <label class="field" for="senha">Senha
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required minlength="6">
+      </label>
+      <p class="msg-erro" id="login-erro" role="alert"></p>
+      <button class="btn" id="btn-entrar" type="submit">Entrar</button>
+    </form>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

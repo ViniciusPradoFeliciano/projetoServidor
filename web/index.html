@@ -3,10 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101318">
   <title>Meus Arquivos</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Servidor de arquivos</h1>
-  <!-- TODO: tela de login e lista de arquivos -->
+  <div class="app">
+
+    <!-- Menu lateral (PC) -->
+    <aside class="sidebar">
+      <div class="brand"><span class="logo">☁</span> Meus Arquivos</div>
+      <button class="nav-item ativo" data-nav="arquivos">📁 Arquivos</button>
+      <div class="cota">
+        <div class="cota-barra"><span class="cota-barra-preenchida" id="cota-barra"></span></div>
+        <span id="cota-texto">0 usados</span>
+        <div id="nome-usuario"></div>
+        <button class="btn btn-ghost btn-sair" id="btn-sair">Sair</button>
+      </div>
+    </aside>
+
+    <main class="principal">
+      <header class="topo">
+        <input class="input busca" id="busca" type="search" placeholder="Pesquisar arquivos">
+        <button class="btn btn-ghost" id="btn-nova-pasta">+ Nova pasta</button>
+        <button class="btn" id="btn-enviar">⬆ Enviar</button>
+        <input id="input-arquivos" type="file" multiple hidden>
+      </header>
+
+      <nav class="caminho" id="caminho" aria-label="Caminho">
+        <!-- o JS preenche: Início › Pasta › Subpasta (o último recebe a classe "atual") -->
+      </nav>
+
+      <section class="conteudo" id="conteudo">
+        <div class="area-envio" id="area-envio">Arraste arquivos aqui para enviar</div>
+        <div class="vazio" id="vazio" hidden>Esta pasta está vazia.</div>
+        <div class="grade" id="lista-arquivos">
+          <!-- o JS cria um .item para cada arquivo/pasta, copiando o <template> abaixo -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Celular -->
+  <button class="fab" id="btn-fab" aria-label="Enviar ou criar pasta">+</button>
+  <nav class="barra-inferior">
+    <button class="ativo" data-nav="arquivos">📁<br>Arquivos</button>
+    <button id="btn-sair-mobile">👤<br>Sair</button>
+  </nav>
+
+  <!-- Modelo de um item da grade -->
+  <template id="tpl-item">
+    <div class="item" data-id="">
+      <button class="item-menu" aria-label="Ações">⋮</button>
+      <div class="item-icone">📄</div>
+      <div class="item-nome"></div>
+      <div class="item-info"></div>
+    </div>
+  </template>
+
+  <!-- Menu de ações: o JS mostra perto do item (tire o atributo hidden) -->
+  <div class="menu-acoes" id="menu-acoes" hidden>
+    <button data-acao="baixar">⬇ Baixar</button>
+    <button data-acao="renomear">✏ Renomear</button>
+    <button data-acao="apagar">🗑 Apagar</button>
+  </div>
+
+  <!-- Janela de nome (serve para nova pasta e renomear) -->
+  <div class="modal" id="modal-nome" hidden>
+    <form class="modal-caixa" id="form-nome">
+      <h2 id="modal-titulo">Nova pasta</h2>
+      <input class="input" id="input-nome" required maxlength="255">
+      <p class="msg-erro" id="modal-erro" role="alert"></p>
+      <div class="modal-botoes">
+        <button class="btn btn-ghost" type="button" id="modal-cancelar">Cancelar</button>
+        <button class="btn" type="submit">Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Progresso de envio -->
+  <div class="progresso" id="progresso" hidden>
+    <div id="progresso-texto">Enviando…</div>
+    <div class="cota-barra"><span class="cota-barra-preenchida" id="progresso-barra"></span></div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
